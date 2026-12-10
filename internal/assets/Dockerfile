@@ -364,10 +364,6 @@ RUN chmod +x /etc/runit/3.d/01-caddy
 
 ENV LEFTHOOK=1
 ENV DISCOURSE_DEV_ALLOW_ANON_TO_IMPERSONATE=1
-# allows qunit to work without CI being set to 1 which breaks a bunch of agents
-ENV DISCOURSE_DISABLE_BROWSER_SANDBOX=1
-ENV TESTEM_DEFAULT_BROWSER=Chromium
-ENV CHROME_BIN=/usr/bin/chromium
 ENV UNICORN_PORT=3000
 # Let clients hit Rails (on 3000) directly even when the ember-cli proxy is
 # running. On pre-rolldown Discourse this stops Rails from forcing a redirect
