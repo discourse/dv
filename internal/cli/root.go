@@ -164,6 +164,7 @@ Use "{{.CommandPath}} [command] --help" for more information about a command.{{e
 	rootCmd.AddCommand(resetCmd)
 	rootCmd.AddCommand(removeCmd)
 	rootCmd.AddCommand(pruneCmd)
+	rootCmd.AddCommand(idleStopCmd)
 	rootCmd.AddCommand(exposeCmd)
 	rootCmd.AddCommand(tunnelCmd)
 	rootCmd.AddCommand(mailCmd)

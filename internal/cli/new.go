@@ -130,6 +130,11 @@ var newCmd = &cobra.Command{
 
 		imageOverride, _ := cmd.Flags().GetString("image")
 		localPluginInputs, _ := cmd.Flags().GetStringArray("plugin-local")
+		if autoStopIdle, _ := cmd.Flags().GetString("auto-stop-idle"); strings.TrimSpace(autoStopIdle) != "" {
+			if _, err := parseAge(autoStopIdle); err != nil {
+				return err
+			}
+		}
 
 		name := ""
 		explicitName := len(args) == 1
@@ -441,6 +446,10 @@ func sealProvisionedContainer(cmd *cobra.Command, cfg config.Config, name, workd
 		"com.dv.owner":      "dv",
 		"com.dv.image-name": imgName,
 		"com.dv.image-tag":  imageTag,
+	}
+	if autoStopIdle, _ := cmd.Flags().GetString("auto-stop-idle"); strings.TrimSpace(autoStopIdle) != "" {
+		// Validated at flag-parse time; store as-is for idle-stop to read.
+		labels[AutoStopIdleLabel] = strings.TrimSpace(autoStopIdle)
 	}
 	envs := map[string]string{
 		"DISCOURSE_PORT": fmt.Sprintf("%d", lifecycle.HostPort),
@@ -868,6 +877,7 @@ func init() {
 	newCmd.Flags().StringArray("plugin-local", nil, "Bind-mount a local plugin directory into the new agent (PATH to a plugin repo; repeatable)")
 	newCmd.Flags().StringArray("theme", nil, "Install and enable theme/component (NAME, OWNER/REPO[#PR], git URL, or GitHub PR URL; repeatable)")
 	newCmd.Flags().Bool("without-test-db", false, "Skip test database migration during provisioning")
+	newCmd.Flags().String("auto-stop-idle", "", "Idle window for 'dv idle-stop' auto-shutdown, e.g. 2h, 90m, 1d")
 	_ = newCmd.RegisterFlagCompletionFunc("ssh-forward", func(cmd *cobra.Command, args []string, toComplete string) ([]string, cobra.ShellCompDirective) {
 		return []string{"off", "provisioning", "always"}, cobra.ShellCompDirectiveNoFileComp
 	})
