@@ -2,6 +2,10 @@
 builds:
   - id: dv
     binary: dv
+    # Pure-Go static binaries: cgo would compile C with the runner's gcc,
+    # whose defaults can require newer CPU features (e.g. AVX on ubuntu-26.04).
+    env:
+      - CGO_ENABLED=0
     goos:
       - linux
       - darwin
